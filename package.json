@@ -1,0 +1,27 @@
+{
+	"name": "binary-search-trees",
+	"version": "1.0.0",
+	"description": "",
+	"main": "index.js",
+	"scripts": {
+		"test": "jest"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/cmatsagka/binary-search-trees.git"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"type": "module",
+	"bugs": {
+		"url": "https://github.com/cmatsagka/binary-search-trees/issues"
+	},
+	"homepage": "https://github.com/cmatsagka/binary-search-trees#readme",
+	"devDependencies": {
+		"@babel/core": "^7.29.0",
+		"@babel/preset-env": "^7.29.2",
+		"babel-jest": "^30.3.0",
+		"jest": "^30.3.0"
+	}
+}

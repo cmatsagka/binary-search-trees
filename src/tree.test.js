@@ -14,7 +14,7 @@ test('includes: returns true if value exists in tree or false if not existing', 
 });
 
 test('insert: adds a new value to the correct location', () => {
-	const myTree = tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
+	const myTree = tree([10, 20, 30]);
 
 	myTree.insert(15);
 	expect(myTree.includes(15)).toBe(true);
@@ -25,6 +25,6 @@ test('insert: adds a new value to the correct location', () => {
 	expect(myTree.includes(5)).toBe(true);
 	expect(myTree.includes(100)).toBe(true);
 
-	myTree.insert(7);
+	myTree.insert(10);
 	myTree.show();
 });

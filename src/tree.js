@@ -7,7 +7,21 @@ export function tree(arr) {
 	let end = newArr.length - 1;
 	let root = buildTree(newArr, start, end);
 
-	return { root, show: () => prettyPrint(root) };
+	const includes = (value) => {
+		let current = root;
+		while (current !== null) {
+			if (value === current.value) return true;
+
+			if (value < current.value) {
+				current = current.left;
+			} else {
+				current = current.right;
+			}
+		}
+		return false;
+	};
+
+	return { root, includes, show: () => prettyPrint(root) };
 }
 
 const buildTree = (arr, start, end) => {

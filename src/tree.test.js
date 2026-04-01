@@ -28,3 +28,23 @@ test('insert: adds a new value to the correct location', () => {
 	myTree.insert(10);
 	myTree.show();
 });
+
+test('Comprehensive Delete Test', () => {
+	const myTree = tree([1, 3, 4, 5, 7, 8, 9, 23, 67, 324, 6345]);
+
+	myTree.deleteItem(1);
+	expect(myTree.includes(1)).toBe(false);
+
+	myTree.deleteItem(324);
+	expect(myTree.includes(324)).toBe(false);
+	expect(myTree.includes(6345)).toBe(true);
+
+	myTree.deleteItem(4);
+	expect(myTree.includes(4)).toBe(false);
+
+	myTree.deleteItem(8);
+	expect(myTree.includes(8)).toBe(false);
+	expect(myTree.root).not.toBeNull();
+
+	myTree.show();
+});

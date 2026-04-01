@@ -48,7 +48,86 @@ export function tree(arr) {
 		}
 	};
 
-	return { root, includes, insert, show: () => prettyPrint(root) };
+	const deleteItem = (value) => {
+		if (!includes(value)) return;
+
+		const dummy = node(null);
+		dummy.left = root;
+		let current = dummy;
+
+		while (current !== null) {
+			if (current.value === null || value < current.value) {
+				if (current.left !== null && current.left.value === value) {
+					const target = current.left;
+					if (target.left === null && target.right === null) {
+						current.left = null;
+					} else if (target.left === null) {
+						current.left = target.right;
+					} else if (target.right === null) {
+						current.left = target.left;
+					} else {
+						let successorParent = target;
+						let successor = target.right;
+
+						while (successor.left !== null) {
+							successorParent = successor;
+							successor = successor.left;
+						}
+
+						target.value = successor.value;
+
+						if (successorParent.left === successor) {
+							successorParent.left = successor.right;
+						} else {
+							successorParent.right = successor.right;
+						}
+					}
+					root = dummy.left;
+					return;
+				}
+				current = current.left;
+			} else {
+				if (current.right !== null && current.right.value === value) {
+					const target = current.right;
+
+					if (target.left === null && target.right === null) {
+						current.right = null;
+					} else if (target.left === null) {
+						current.right = target.right;
+					} else if (target.right === null) {
+						current.right = target.left;
+					} else {
+						let successorParent = target;
+						let successor = target.right;
+
+						while (successor.left !== null) {
+							successorParent = successor;
+							successor = successor.left;
+						}
+
+						target.value = successor.value;
+
+						if (successorParent.left === successor) {
+							successorParent.left = successor.right;
+						} else {
+							successorParent.right = successor.right;
+						}
+					}
+					root = dummy.left;
+					return;
+				}
+				current = current.right;
+			}
+		}
+	};
+
+	return {
+		root,
+		includes,
+		insert,
+		deleteItem,
+		show: () => prettyPrint(root),
+	};
 }
 
 const buildTree = (arr, start, end) => {

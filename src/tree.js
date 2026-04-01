@@ -21,7 +21,34 @@ export function tree(arr) {
 		return false;
 	};
 
-	return { root, includes, show: () => prettyPrint(root) };
+	const insert = (value) => {
+		if (includes(value)) return;
+
+		if (root === null) {
+			root = node(value);
+			return;
+		}
+
+		let current = root;
+
+		while (true) {
+			if (value < current.value) {
+				if (current.left === null) {
+					current.left = node(value);
+					break;
+				}
+				current = current.left;
+			} else {
+				if (current.right === null) {
+					current.right = node(value);
+					break;
+				}
+				current = current.right;
+			}
+		}
+	};
+
+	return { root, includes, insert, show: () => prettyPrint(root) };
 }
 
 const buildTree = (arr, start, end) => {

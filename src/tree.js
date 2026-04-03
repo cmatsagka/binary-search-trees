@@ -199,6 +199,29 @@ export function tree(arr) {
 		return getHeight(target);
 	};
 
+	const depth = (value) => {
+		if (!includes(value)) return undefined;
+		if (root === null) return;
+
+		let current = root;
+		let count = 0;
+
+		while (current !== null) {
+			if (current.value === value) {
+				return count;
+			}
+			if (current.value < value) {
+				current = current.right;
+			}
+			if (current.value > value) {
+				current = current.left;
+			}
+			count++;
+		}
+
+		return count;
+	};
+
 	return {
 		root,
 		includes,
@@ -209,6 +232,7 @@ export function tree(arr) {
 		preOrderForEach,
 		postOrderForEach,
 		height,
+		depth,
 		show: () => prettyPrint(root),
 	};
 }

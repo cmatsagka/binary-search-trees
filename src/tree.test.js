@@ -109,3 +109,14 @@ test('height returns the correct number of edges to the furthest leaf', () => {
 	expect(myTree.height(1)).toBe(0);
 	expect(myTree.height(100)).toBeUndefined();
 });
+
+test('depth returns the correct number of edges from the root to the node', () => {
+	const myTree = tree([1, 4, 7, 8, 9, 23, 67]);
+
+	expect(myTree.depth(8)).toBe(0);
+	expect(myTree.depth(4)).toBe(1);
+	expect(myTree.depth(23)).toBe(1);
+	expect(myTree.depth(1)).toBe(2);
+	expect(myTree.depth(67)).toBe(2);
+	expect(myTree.depth(999)).toBeUndefined();
+});

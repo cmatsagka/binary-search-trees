@@ -235,6 +235,13 @@ export function tree(arr) {
 		return isBalanced(node.left) && isBalanced(node.right);
 	};
 
+	const rebalance = () => {
+		const nodes = [];
+		inOrderForEach((value) => nodes.push(value));
+
+		root = buildTree(nodes, 0, nodes.length - 1);
+	};
+
 	return {
 		root,
 		includes,
@@ -247,6 +254,7 @@ export function tree(arr) {
 		height,
 		depth,
 		isBalanced,
+		rebalance,
 		show: () => prettyPrint(root),
 	};
 }

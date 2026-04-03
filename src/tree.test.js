@@ -139,3 +139,23 @@ test('isBalanced works on an empty tree and single node', () => {
 	const singleNodeTree = tree([10]);
 	expect(singleNodeTree.isBalanced()).toBe(true);
 });
+
+test('rebalance transforms an unbalanced tree into a balanced one', () => {
+	const myTree = tree([10, 20, 30]);
+	expect(myTree.isBalanced()).toBe(true);
+
+	myTree.insert(40);
+	myTree.insert(50);
+	myTree.insert(60);
+	myTree.insert(70);
+
+	expect(myTree.isBalanced()).toBe(false);
+
+	myTree.rebalance();
+
+	expect(myTree.isBalanced()).toBe(true);
+
+	const result = [];
+	myTree.inOrderForEach((val) => result.push(val));
+	expect(result).toEqual([10, 20, 30, 40, 50, 60, 70]);
+});

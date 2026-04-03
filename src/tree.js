@@ -141,12 +141,42 @@ export function tree(arr) {
 		}
 	};
 
+	const inOrderForEach = (callback, node = root) => {
+		if (!callback) throw new Error('A callback function is required');
+		if (node === null) return;
+
+		inOrderForEach(callback, node.left);
+		callback(node.value);
+		inOrderForEach(callback, node.right);
+	};
+
+	const preOrderForEach = (callback, node = root) => {
+		if (!callback) throw new Error('A callback function is required');
+		if (node === null) return;
+
+		callback(node.value);
+		preOrderForEach(callback, node.left);
+		preOrderForEach(callback, node.right);
+	};
+
+	const postOrderForEach = (callback, node = root) => {
+		if (!callback) throw new Error('A callback function is required');
+		if (node === null) return;
+
+		postOrderForEach(callback, node.left);
+		postOrderForEach(callback, node.right);
+		callback(node.value);
+	};
+
 	return {
 		root,
 		includes,
 		insert,
 		deleteItem,
 		levelOrderForEach,
+		inOrderForEach,
+		preOrderForEach,
+		postOrderForEach,
 		show: () => prettyPrint(root),
 	};
 }

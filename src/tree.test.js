@@ -61,3 +61,42 @@ test('levelOrderForEach passes values to the callback', () => {
 	expect(result).toEqual(expectedOrder);
 	expect(typeof result[0]).toBe('number');
 });
+
+test('inOrderForEach visits nodes in sorted numerical order', () => {
+	const myTree = tree([23, 8, 4, 1, 67, 9, 7]);
+
+	const result = [];
+
+	myTree.inOrderForEach((value) => {
+		result.push(value);
+	});
+
+	const expectedOrder = [1, 4, 7, 8, 9, 23, 67];
+	expect(result).toEqual(expectedOrder);
+});
+
+test('preOrderForEach visits nodes in Data-Left-Right order', () => {
+	const myTree = tree([1, 4, 7, 8, 9, 23, 67]);
+
+	const result = [];
+
+	myTree.preOrderForEach((value) => {
+		result.push(value);
+	});
+
+	const expectedOrder = [8, 4, 1, 7, 23, 9, 67];
+	expect(result).toEqual(expectedOrder);
+});
+
+test('postOrderForEach visits nodes in Left-Right-Data order', () => {
+	const myTree = tree([1, 4, 7, 8, 9, 23, 67]);
+
+	const result = [];
+
+	myTree.postOrderForEach((value) => {
+		result.push(value);
+	});
+
+	const expectedOrder = [1, 7, 4, 9, 67, 23, 8];
+	expect(result).toEqual(expectedOrder);
+});

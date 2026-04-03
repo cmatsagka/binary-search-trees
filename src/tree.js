@@ -168,6 +168,37 @@ export function tree(arr) {
 		callback(node.value);
 	};
 
+	const height = (value) => {
+		if (!includes(value)) return undefined;
+		if (root === null) return;
+
+		let current = root;
+		let target = null;
+
+		while (current !== null) {
+			if (current.value === value) {
+				target = current;
+				break;
+			}
+			if (current.value < value) {
+				current = current.right;
+			}
+			if (current.value > value) {
+				current = current.left;
+			}
+		}
+
+		const getHeight = (node) => {
+			if (node === null) return -1;
+
+			const leftHeight = getHeight(node.left);
+			const rightHeight = getHeight(node.right);
+			return Math.max(leftHeight, rightHeight) + 1;
+		};
+
+		return getHeight(target);
+	};
+
 	return {
 		root,
 		includes,
@@ -177,6 +208,7 @@ export function tree(arr) {
 		inOrderForEach,
 		preOrderForEach,
 		postOrderForEach,
+		height,
 		show: () => prettyPrint(root),
 	};
 }

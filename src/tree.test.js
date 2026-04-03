@@ -100,3 +100,12 @@ test('postOrderForEach visits nodes in Left-Right-Data order', () => {
 	const expectedOrder = [1, 7, 4, 9, 67, 23, 8];
 	expect(result).toEqual(expectedOrder);
 });
+
+test('height returns the correct number of edges to the furthest leaf', () => {
+	const myTree = tree([1, 4, 7, 8, 9, 23, 67]);
+
+	expect(myTree.height(8)).toBe(2);
+	expect(myTree.height(4)).toBe(1);
+	expect(myTree.height(1)).toBe(0);
+	expect(myTree.height(100)).toBeUndefined();
+});

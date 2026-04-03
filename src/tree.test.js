@@ -48,3 +48,16 @@ test('Comprehensive Delete Test', () => {
 
 	myTree.show();
 });
+
+test('levelOrderForEach passes values to the callback', () => {
+	const myTree = tree([1, 4, 7, 8, 9, 23, 67]);
+	const result = [];
+
+	myTree.levelOrderForEach((value) => {
+		result.push(value);
+	});
+
+	const expectedOrder = [8, 4, 23, 1, 7, 9, 67];
+	expect(result).toEqual(expectedOrder);
+	expect(typeof result[0]).toBe('number');
+});

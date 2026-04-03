@@ -121,11 +121,32 @@ export function tree(arr) {
 		}
 	};
 
+	const levelOrderForEach = (callback) => {
+		if (!callback) throw new Error('A callback function is required');
+		if (root === null) return;
+
+		let queue = [root];
+
+		while (queue.length > 0) {
+			let currentNode = queue.shift();
+
+			callback(currentNode.value);
+
+			if (currentNode.left !== null) {
+				queue.push(currentNode.left);
+			}
+			if (currentNode.right !== null) {
+				queue.push(currentNode.right);
+			}
+		}
+	};
+
 	return {
 		root,
 		includes,
 		insert,
 		deleteItem,
+		levelOrderForEach,
 		show: () => prettyPrint(root),
 	};
 }

@@ -188,15 +188,15 @@ export function tree(arr) {
 			}
 		}
 
-		const getHeight = (node) => {
-			if (node === null) return -1;
+		return getNodeHeight(target);
+	};
 
-			const leftHeight = getHeight(node.left);
-			const rightHeight = getHeight(node.right);
-			return Math.max(leftHeight, rightHeight) + 1;
-		};
+	const getNodeHeight = (node) => {
+		if (node === null) return -1;
 
-		return getHeight(target);
+		const leftHeight = getNodeHeight(node.left);
+		const rightHeight = getNodeHeight(node.right);
+		return Math.max(leftHeight, rightHeight) + 1;
 	};
 
 	const depth = (value) => {
@@ -222,6 +222,19 @@ export function tree(arr) {
 		return count;
 	};
 
+	const isBalanced = (node = root) => {
+		if (node === null) return true;
+
+		const leftHeight = getNodeHeight(node.left);
+		const rightHeight = getNodeHeight(node.right);
+
+		if (Math.abs(leftHeight - rightHeight) > 1) {
+			return false;
+		}
+
+		return isBalanced(node.left) && isBalanced(node.right);
+	};
+
 	return {
 		root,
 		includes,
@@ -233,6 +246,7 @@ export function tree(arr) {
 		postOrderForEach,
 		height,
 		depth,
+		isBalanced,
 		show: () => prettyPrint(root),
 	};
 }

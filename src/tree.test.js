@@ -120,3 +120,22 @@ test('depth returns the correct number of edges from the root to the node', () =
 	expect(myTree.depth(67)).toBe(2);
 	expect(myTree.depth(999)).toBeUndefined();
 });
+
+test('isBalanced identifies balanced and unbalanced trees', () => {
+	const balancedTree = tree([1, 4, 7, 8, 9, 23, 67]);
+	expect(balancedTree.isBalanced()).toBe(true);
+
+	balancedTree.insert(100);
+	balancedTree.insert(101);
+	balancedTree.insert(102);
+
+	expect(balancedTree.isBalanced()).toBe(false);
+});
+
+test('isBalanced works on an empty tree and single node', () => {
+	const emptyTree = tree([]);
+	expect(emptyTree.isBalanced()).toBe(true);
+
+	const singleNodeTree = tree([10]);
+	expect(singleNodeTree.isBalanced()).toBe(true);
+});
